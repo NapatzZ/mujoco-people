@@ -1,0 +1,6 @@
+# People of the scene (map frame, metres). model: m = Male_Adult_01, f = Female_Adult_01.
+# route / speed / loop: only used by people_walker.py without --topic.
+people:
+  - {name: ben, model: m, x: 2.6, y: 2.0, yaw: 3.14, speed: 0.8, loop: true,
+     route: [[0.8, 1.95], [0.1, 2.5], [0.2, 1.3], [0.8, 1.95], [2.6, 2.0]]}
+  - {name: anna, model: f, x: 3.3, y: 2.4, yaw: 3.14, pose: raiseright}
