@@ -57,7 +57,9 @@ def add_people(world, asset, people, assets=ASSETS):
     for m, shirt, part in sorted(looks):
         name = f'person_{m}_{part}{shirt}'
         ET.SubElement(asset, 'texture', name=name, type='2d', file=str(assets / f'{m}_{part}{shirt}.png'))
-        ET.SubElement(asset, 'material', name=name, texture=name, specular='0', shininess='0')
+        material = ET.SubElement(asset, 'material', name=name, texture=name, specular='0', shininess='0')
+        if shirt:   # a colour stays that colour in the shade: an orange shirt there was seen as brown
+            material.set('emission', '0.3')
     for m in sorted({p.get('model', 'm') for p in people}):
         for part in PARTS:
             for pose in POSES:
