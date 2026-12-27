@@ -21,7 +21,7 @@ them again.
 clothing model (not in this repo) named the shirts red, red and blue. `f` wears a blouse, `m` a polo
 shirt that the same model calls a t-shirt, with low confidence (0.30).
 
-## v1.0.0 (2026-12-26)
+## v1.0.0 (2026-12-27)
 
 **Added**: two people (`m`, `f`) with 18 poses, the scene builder, the walker node, tests.
 
