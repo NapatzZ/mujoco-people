@@ -14,3 +14,4 @@ for p, k in (('m', 'm002'), ('f', 'f001')):
         Image.open(f'{sys.argv[1]}/{k}_{t}_color.tga').resize((1024, 1024), Image.LANCZOS).save(
             f'{sys.argv[2]}/{p}_{t}.png', optimize=True)
 P
+python3 "$here/tools/shirts.py"

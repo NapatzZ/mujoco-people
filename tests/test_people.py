@@ -39,7 +39,7 @@ def test_only_the_shown_pose_is_near(lying):
 def test_scene_uses_assets_that_exist():
     """Every mesh and texture of a scene is in assets/; one body and one free joint per person."""
     world, asset = ET.Element('worldbody'), ET.Element('asset')
-    add_people(world, asset, [dict(name='a', model='m', x=0, y=0), dict(name='b', model='f', x=1, y=0)])
+    add_people(world, asset, [dict(name='a', model='m', x=0, y=0), dict(name='b', model='f', x=1, y=0, shirt='red')])
     files = [e.get('file') for e in asset if e.get('file')]
     assert files and all(pathlib.Path(f).is_file() for f in files) and str(ASSETS) in files[0]
     assert len(world.findall('body')) == len(world.findall('body/freejoint')) == 2

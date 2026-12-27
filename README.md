@@ -24,6 +24,8 @@ from mujoco_people.mjcf import add_people
 add_people(worldbody, asset, yaml.safe_load(open('config/people_two.yaml'))['people'])
 ```
 
+`shirt:` recolours the shirt: `red blue green orange white black` (none = the avatar's own).
+
 Then move them:
 
 ```bash
@@ -57,9 +59,11 @@ Time is `/clock`, so they keep their speed when the simulator runs slow.
 ## Rebuild the assets
 
 ```bash
-tools/fetch.sh /tmp/rocketbox      # about 85 MB from microsoft/Microsoft-Rocketbox
-tools/bake.sh /tmp/rocketbox       # g++, libassimp-dev, python3-pil
+tools/fetch.sh /tmp/rocketbox      # about 85 MB from microsoft/Microsoft-Rocketbox at a fixed commit, checked against SHA256SUMS
+tools/bake.sh /tmp/rocketbox       # g++, libassimp-dev, python3-pil, python3-numpy
 ```
 
 `assets/` is made from Microsoft Rocketbox, © 2020 Microsoft, MIT
 (`licenses/Microsoft-Rocketbox.md`).
+
+What changed in each release, and where its files come from: [CHANGELOG.md](CHANGELOG.md).

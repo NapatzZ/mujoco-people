@@ -17,6 +17,7 @@ WALK = [f'w{i:02d}' for i in range(WALK_FRAMES)]
 FIXED = ['stand', 'raiseright', 'raiseleft', 'pointright', 'pointleft', 'sit']
 POSES = FIXED + WALK
 PARTS = ('body', 'head', 'opacity')
+SHIRTS = ('red', 'blue', 'green', 'orange', 'white', 'black')  # tools/shirts.py; none = the avatar's own
 STRIDE = {'m': 1.496, 'f': 1.597}  # metres walked in one cycle of WALK (tools/bake.cpp prints it)
 ASSETS = pathlib.Path(__file__).resolve().parent.parent / 'assets'
 
@@ -45,17 +46,20 @@ def body_name(name):
 
 
 def add_people(world, asset, people, assets=ASSETS):
-    """Add `people` ([{name, model: m|f, x, y, yaw, pose}, ...]) to <worldbody> and <asset>.
+    """Add `people` ([{name, model: m|f, shirt, x, y, yaw, pose}, ...]) to <worldbody> and <asset>.
 
     Visual only (no collision), but the lidar rays do hit them: alpha is 1.
     """
     assets = pathlib.Path(assets)
     fmt = lambda v: ' '.join(f'{c:.6g}' for c in v)  # noqa: E731
+    looks = {(p.get('model', 'm'), '' if part != 'body' or not p.get('shirt') else '_' + p['shirt'], part)
+             for p in people for part in PARTS}
+    for m, shirt, part in sorted(looks):
+        name = f'person_{m}_{part}{shirt}'
+        ET.SubElement(asset, 'texture', name=name, type='2d', file=str(assets / f'{m}_{part}{shirt}.png'))
+        ET.SubElement(asset, 'material', name=name, texture=name, specular='0', shininess='0')
     for m in sorted({p.get('model', 'm') for p in people}):
         for part in PARTS:
-            ET.SubElement(asset, 'texture', name=f'person_{m}_{part}', type='2d', file=str(assets / f'{m}_{part}.png'))
-            ET.SubElement(asset, 'material', name=f'person_{m}_{part}', texture=f'person_{m}_{part}',
-                          specular='0', shininess='0')
             for pose in POSES:
                 ET.SubElement(asset, 'mesh', name=f'person_{m}_{pose}_{part}', inertia='shell',
                               file=str(assets / f'{m}_{pose}_{part}.obj'))
@@ -66,7 +70,8 @@ def add_people(world, asset, people, assets=ASSETS):
         body = ET.SubElement(world, 'body', name=body_name(p['name']), pos=fmt(pos), quat=fmt(quat), gravcomp='1')
         ET.SubElement(body, 'freejoint', name=body_name(p['name']) + '_joint')
         ET.SubElement(body, 'inertial', pos='0 0 0', mass='70', diaginertia='10 10 10')
+        shirt = '_' + p['shirt'] if p.get('shirt') else ''
         for k, pose in enumerate(POSES):
             for part in PARTS:
                 ET.SubElement(body, 'geom', type='mesh', mesh=f'person_{m}_{pose}_{part}', pos=fmt((0, 0, -SPACING * k)),
-                              material=f'person_{m}_{part}', contype='0', conaffinity='0', group='1')
+                              material=f'person_{m}_{part}' + (shirt if part == 'body' else ''), contype='0', conaffinity='0', group='1')
